@@ -1,15 +1,17 @@
+
 pipeline {
     agent any
 
     environment {
         BUCKET_NAME = 's3-static-host-app'
-        AWS_REGION  = 'ap-south-1'
+        AWS_REGION = 'ap-south-1'
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'master', url: 'https://github.com/praneet999/static-website-example.git'
+                git branch: 'master',
+                    url: 'https://github.com/praneet999/static-website-example.git'
             }
         }
 
@@ -25,11 +27,16 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                withAWS(credentials: 'jenkins-s3-creds', region: "${AWS_REGION}") {
-                    sh '''
-                        aws s3 sync dist/ s3://${s3-static-host-app} --delete
-                    '''
-                }
+                sh '''
+                    set -e
+
+                    aws --version
+                    aws sts get-caller-identity
+
+                    aws s3 sync dist/ s3://${BUCKET_NAME} \
+                        --delete \
+                        --region ${AWS_REGION}
+                '''
             }
         }
     }

@@ -27,7 +27,7 @@ pipeline {
             steps {
                 withAWS(credentials: 'jenkins-s3-creds', region: "${AWS_REGION}") {
                     sh '''
-                        aws s3 sync dist/ s3://${BUCKET_NAME} --delete
+                        aws s3 sync dist/ s3://${s3-static-host-app} --delete
                     '''
                 }
             }

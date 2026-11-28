@@ -1,6 +1,7 @@
-
 pipeline {
-    agent any
+    agent {
+        label 'agent1'
+    }
 
     environment {
         BUCKET_NAME = 's3-static-host-app'
